@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crowdmark Formula Review Setup</title>
+  <style>
+    body{font:14px/1.5 system-ui,sans-serif;width:320px;margin:0;padding:18px;color:#162433;background:#f7fafc}
+    h1{font-size:17px;margin:0 0 9px}p{margin:10px 0}.muted{color:#546674;font-size:12px}
+    #host{display:block;font-weight:600;overflow-wrap:anywhere;color:#183f69}
+    #cm-bridge-status{white-space:pre-wrap;overflow-wrap:anywhere}
+    #status{padding:10px;background:#eaf1f6;border-radius:7px;overflow-wrap:anywhere}
+    button{font:inherit;padding:8px 10px;border:1px solid #9baebc;border-radius:6px;color:#183f69;background:#fff;cursor:pointer}
+    button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid #648fff;outline-offset:2px}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    input{box-sizing:border-box;width:100%;padding:8px;border:1px solid #9baebc;border-radius:6px;font:inherit}
+  </style>
+</head>
+<body>
+  <h1>Crowdmark formula review <span class="muted">v0.8.6</span></h1>
+  <p class="muted">Start the included local service, then paste its connection code here. Enter your OpenAI API key only in the local service's Terminal prompt.</p>
+  <label for="cm-bridge-code">Local connection code</label>
+  <input id="cm-bridge-code" type="password" autocomplete="off" spellcheck="false" placeholder="Code printed by the local service">
+  <div class="actions"><button id="cm-bridge-connect">Connect</button><button id="cm-bridge-forget">Forget connection</button></div>
+  <p id="cm-bridge-status" role="status" aria-live="polite">Checking setup…</p>
+  <p id="cm-grading-hosts" class="muted">Checking selected answer pages…</p>
+  <div class="actions"><button id="cm-grading-allow" disabled>Allow selected image hosts</button><button id="cm-grading-refresh">Refresh pages</button></div>
+  <p class="muted">Back in Crowdmark, select the pages for one question and click Analyze. Review the judgments and use Preview location to find the evidence. Suggested points stay in the helper; enter your final marks in Crowdmark yourself.</p>
+  <details><summary>Earlier image-access diagnostic</summary>
+  <p>Selected image host:<span id="host">Checking…</span></p>
+  <div class="actions">
+    <button id="test" disabled>Allow image host and test</button>
+    <button id="refresh">Refresh selection</button>
+  </div>
+  <p id="status" role="status" aria-live="polite">Checking the selected answer…</p>
+  <p class="muted">Select an answer in the Crowdmark page panel first. This test requests access only to the displayed host and reads that existing image, up to 20 MiB.</p>
+  <p class="muted">This diagnostic only reads the selected image. Reload Crowdmark to reopen a closed review panel.</p>
+  </details>
+  <script src="popup.js"></script>
+  <script src="grading-errors.js"></script>
+  <script src="grading-popup.js"></script>
+</body>
+</html>

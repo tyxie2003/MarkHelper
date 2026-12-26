@@ -1,0 +1,84 @@
+{
+  "id": "rotating-spring-system-16",
+  "version": 1,
+  "title": "Rotating spring system",
+  "base_points": 0,
+  "total_points": 16,
+  "notation": "r is the radial coordinate; ell is the constant offset appearing in the velocity expression; omega is the constant angular speed; m is the mass; k is the spring constant. A dot denotes a time derivative. In part (c), alpha^2 = k/m - omega^2 when k/m > omega^2, and beta^2 = omega^2 - k/m when k/m < omega^2.",
+  "policy": [
+    "Award marks criterion by criterion for the correct formula, derivation, or diagram.",
+    "Accept algebraically equivalent expressions and mathematically equivalent solution forms.",
+    "For part (b), accept either the Euler-Lagrange equation or its correctly rearranged equation of motion when the relevant step is clear.",
+    "For part (c), assess the three parameter regimes separately. The initial conditions are r(0)=r_0 and r_dot(0)=v_0.",
+    "Do not deduct repeatedly for a single propagated algebraic error; mark later work according to whether it is consistent with that error.",
+    "The handwritten rubric specifies marks for a normal-force result and a diagram, but does not make the exact expected normal-force expression or diagram details legible. Flag those items for human review rather than imposing an unstated formula.",
+    "The listed criteria allocate 4 points for (a), 3 for (b), 5 for (c), and 4 for (d), for 16 points total."
+  ],
+  "criteria": [
+    {
+      "id": "a_velocity",
+      "label": "(a) Speed squared",
+      "max_points": 2,
+      "expected": "v^2 = r_dot^2 + 2 ell omega r_dot + omega^2(ell^2 + r^2).",
+      "correct_comment": "Correct expression for the speed squared."
+    },
+    {
+      "id": "a_lagrangian",
+      "label": "(a) Lagrangian",
+      "max_points": 2,
+      "expected": "L = (1/2)m v^2 - (1/2)k r^2, using the speed squared from the preceding result.",
+      "correct_comment": "Correct construction of the Lagrangian."
+    },
+    {
+      "id": "b_derivatives",
+      "label": "(b) Derivatives of the Lagrangian",
+      "max_points": 2,
+      "expected": "dL/dr = m omega^2 r - k r and d/dt(dL/dr_dot) = m r_ddot, for constant ell and omega.",
+      "correct_comment": "Correct evaluation of the derivatives entering the Euler-Lagrange equation."
+    },
+    {
+      "id": "b_equation_motion",
+      "label": "(b) Equation of motion",
+      "max_points": 1,
+      "expected": "m r_ddot = m omega^2 r - k r, equivalently r_ddot + (k/m - omega^2)r = 0.",
+      "correct_comment": "Correct equation of motion."
+    },
+    {
+      "id": "c_oscillatory",
+      "label": "(c) Oscillatory regime: k/m > omega^2",
+      "max_points": 2,
+      "expected": "For alpha^2 = k/m - omega^2 > 0, r(t) = r_0 cos(alpha t) + (v_0/alpha) sin(alpha t).",
+      "correct_comment": "Correct oscillatory solution and definition of alpha."
+    },
+    {
+      "id": "c_critical",
+      "label": "(c) Critical regime: k/m = omega^2",
+      "max_points": 1,
+      "expected": "r(t) = r_0 + v_0 t.",
+      "correct_comment": "Correct solution in the critical regime."
+    },
+    {
+      "id": "c_exponential",
+      "label": "(c) Hyperbolic regime: k/m < omega^2",
+      "max_points": 2,
+      "expected": "For beta^2 = omega^2 - k/m > 0, r(t) = r_0 cosh(beta t) + (v_0/beta) sinh(beta t).",
+      "correct_comment": "Correct hyperbolic solution and definition of beta."
+    },
+    {
+      "id": "d_normal_force",
+      "label": "(d) Normal force",
+      "max_points": 2,
+      "expected": "Give the correct normal-force result for the system.",
+      "correct_comment": "Correct normal-force result.",
+      "review_note": "The handwritten note only says 'Normal force (2)'; it does not show a legible target expression or enough geometry to reconstruct one reliably. Human review is required."
+    },
+    {
+      "id": "d_diagram",
+      "label": "(d) Diagram",
+      "max_points": 2,
+      "expected": "Provide the required correct force/geometry diagram for the system.",
+      "correct_comment": "Correct diagram.",
+      "review_note": "The handwritten note only says 'diagram (2)'; the required diagram elements are not specified legibly. Human review is required."
+    }
+  ]
+}

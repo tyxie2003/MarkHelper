@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Crowdmark Formula Review",
+  "version": "0.8.6",
+  "description": "Locate formulas and review AI judgments and suggested points against a configurable physics rubric.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://app.crowdmark.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "scripts": [
+      "rubric.js",
+      "background.js",
+      "grading-errors.js",
+      "grading-background.js"
+    ],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.crowdmark.com/*"
+      ],
+      "js": [
+        "rubric.js",
+        "grading-errors.js",
+        "question-page-selection.js",
+        "preview-navigation.js",
+        "panel-resize.js",
+        "checkmark-native.js",
+        "probe-native-comment.js",
+        "grading-ui.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Crowdmark Formula Review",
+    "default_popup": "popup.html"
+  }
+}

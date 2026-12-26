@@ -1,0 +1,16 @@
+Crowdmark Formula Review 0.8.6 / bridge 0.6.5
+Recorded 2026-12-26: Linux, Node.js 24.24.0, Python 3.12.16.
+
+Passed: 224 JavaScript tests across 12 files; 42 Python tests.
+The rubric generator reproduced rubric.js byte for byte.
+
+Run from the repository root:
+  node --test tests/*.test.cjs
+  python3 -m unittest discover -s bridge -p 'test*.py'
+
+Tests mock browser and provider behavior. Live Safari/Crowdmark compatibility,
+annotation placement, model availability, latency, and grading accuracy remain
+unverified. No real provider requests or student submissions were used.
+
+Documentation edits leave runtime code, rubric data, and tests unchanged.
+The uploaded archive contained no Git history to inspect.

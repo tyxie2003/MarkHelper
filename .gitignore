@@ -1,0 +1,23 @@
+# macOS metadata
+.DS_Store
+__MACOSX/
+._*
+
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local credentials; example configuration can still be committed
+.env
+.env.*
+!.env.example
+
+# Manually downloaded diagnostics
+crowdmark-compatibility-report*.json
+
+# Local Xcode state if a wrapper is added later
+DerivedData/
+xcuserdata/
+*.xcuserstate

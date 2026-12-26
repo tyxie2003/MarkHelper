@@ -1,0 +1,83 @@
+{
+  "id": "spherical-pendulum-17",
+  "version": 1,
+  "title": "Spherical pendulum",
+  "base_points": 1,
+  "total_points": 17,
+  "notation": "ell is the fixed length; alpha is measured from the downward vertical; theta is the azimuth. s=sin(alpha), c=cos(alpha). In equilibrium expressions c=cos(alpha_eq).",
+  "policy": [
+    "Award one unconditional base point plus the nine criteria below, whose maxima sum to 16.",
+    "Award the full criterion marks when the required correct formula or a mathematically equivalent result or statement is present.",
+    "When the target formula is missing or incorrect, inspect the connected working and identify the originating independent mistake. Each distinct originating mistake costs one point at its origin criterion.",
+    "Never deduct again for consequences of an already identified mistake. Later criteria receive full marks when their method is consistent and introduces no new mistake.",
+    "Read all supplied parts together. Reuse the same error ID for every propagated consequence. Do not create two error IDs for the same mistake.",
+    "Missing or unreadable formulas alone are not proof of a mistake. Missing working, unreadable handwriting, or an unclear cause must be marked uncertain for human review.",
+    "There is no universal one-point deduction cap. Several independent mistakes require human review. Never award below zero for a criterion, above its maximum, or remove the base point.",
+    "Marks and explanations are suggestions for human review. The grader reviews partial credit and enters final marks manually; the helper locates evidence and displays judgments."
+  ],
+  "criteria": [
+    {
+      "id": "a",
+      "label": "(a) Energy",
+      "max_points": 3,
+      "expected": "E = (1/2) m ell^2 [alpha_dot^2 + sin(alpha)^2 theta_dot^2] - m g ell cos(alpha).",
+      "correct_comment": "Correct expression for the energy."
+    },
+    {
+      "id": "b_tension",
+      "label": "(b) Tension torque",
+      "max_points": 1,
+      "expected": "Tension produces no torque about the pivot because the force is radial / its line of action passes through the pivot.",
+      "correct_comment": "Correct: tension produces no torque about the pivot."
+    },
+    {
+      "id": "b_gravity",
+      "label": "(b) Vertical torque",
+      "max_points": 1,
+      "expected": "The torque of gravity about the pivot has zero z component. It is the torque, not the gravitational force, whose z component vanishes.",
+      "correct_comment": "Correct: the gravitational torque has no z component."
+    },
+    {
+      "id": "c_energy",
+      "label": "(c) Reduced energy and effective potential",
+      "max_points": 2,
+      "expected": "Using L_z = m ell^2 sin(alpha)^2 theta_dot, write E = (1/2) m ell^2 alpha_dot^2 + L_z^2/[2 m ell^2 sin(alpha)^2] - m g ell cos(alpha), and identify U_eff(alpha) = L_z^2/[2 m ell^2 sin(alpha)^2] - m g ell cos(alpha). These are one combined two-point criterion; there is no separate score for L_z.",
+      "correct_comment": "Correct reduction of the energy and identification of the effective potential."
+    },
+    {
+      "id": "c_plot",
+      "label": "(c) Effective-potential sketch",
+      "max_points": 2,
+      "expected": "Sketch U_eff on 0 < alpha < pi: for the nonzero L_z case shown in the rubric, it rises to infinity at both endpoints and has a minimum before pi/2. Qualitative shape is sufficient.",
+      "correct_comment": "Correct qualitative shape of the effective potential."
+    },
+    {
+      "id": "d",
+      "label": "(d) Equilibrium condition",
+      "max_points": 2,
+      "expected": "U_eff'(alpha_eq)=0 gives sin(alpha_eq)^4/cos(alpha_eq) = L_z^2/(m^2 g ell^3), or an equivalent relation.",
+      "correct_comment": "Correct equilibrium condition."
+    },
+    {
+      "id": "e_curvature",
+      "label": "(e) Second derivative",
+      "max_points": 1,
+      "expected": "U_eff''(alpha) = [L_z^2/(m ell^2)] [1/sin(alpha)^2 + 3 cos(alpha)^2/sin(alpha)^4] + m g ell cos(alpha), or an algebraically equivalent expression.",
+      "correct_comment": "Correct second derivative of the effective potential."
+    },
+    {
+      "id": "e_stability",
+      "label": "(e) Stability",
+      "max_points": 1,
+      "expected": "At the equilibrium, U_eff'' > 0, so the equilibrium is stable.",
+      "correct_comment": "Correct stability conclusion."
+    },
+    {
+      "id": "f",
+      "label": "(f) Small oscillations",
+      "max_points": 3,
+      "expected": "U_eff''(alpha_eq) = m g ell (1+3c^2)/c; alpha(t) = alpha_eq + A cos(omega t + phi); omega = sqrt[U_eff''(alpha_eq)/(m ell^2)] = sqrt[(g/ell)(1+3c^2)/c], where c=cos(alpha_eq). These are one combined three-point criterion. Equivalent sine/phase or frequency-squared forms are acceptable.",
+      "correct_comment": "Correct small-oscillation solution and frequency."
+    }
+  ]
+}
